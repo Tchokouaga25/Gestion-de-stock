@@ -9,18 +9,18 @@ import lombok.Data;
 public class RegisterRequest {
 
     // Company
-    @NotBlank(message = "Le nom de l'entreprise est obligatoire")
+    @NotBlank(message = "Le nom de l’entreprise est obligatoire")
     private String companyName;
 
-    @NotBlank
-    @Size(min = 2, max = 100)
+    @NotBlank(message = "La ville est obligatoire")
+    @Size(min = 2, max = 100, message = "La ville doit contenir entre 2 et 100 caractères")
     private String companyCity;
 
     private String companyPhone;
     private String companyEmail;
 
     // Admin user
-    @NotBlank(message = "L'email est obligatoire")
+    @NotBlank(message = "L’email est obligatoire")
     @Email(message = "Email invalide")
     private String email;
 
