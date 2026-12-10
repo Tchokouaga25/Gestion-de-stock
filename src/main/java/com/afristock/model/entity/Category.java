@@ -3,13 +3,10 @@ package com.afristock.model.entity;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.Filter;
-import org.hibernate.annotations.FilterDef;
-import org.hibernate.annotations.ParamDef;
 
 @Entity
 @Table(name = "categories")
-@FilterDef(name = "categoryTenantFilter", parameters = @ParamDef(name = "tenantId", type = Long.class))
-@Filter(name = "categoryTenantFilter", condition = "company_id = :tenantId")
+@Filter(name = "tenantFilter")
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor
 public class Category implements TenantAware {
 

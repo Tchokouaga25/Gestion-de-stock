@@ -13,6 +13,10 @@ services:
         sync: false   # ex: afristock
       - key: SPRING_DATASOURCE_PASSWORD
         sync: false   # mot de passe de la base Render
+      - key: SUPER_ADMIN_EMAIL
+        sync: false   # email du compte Super-Admin créé au premier démarrage
+      - key: SUPER_ADMIN_PASSWORD
+        sync: false   # mot de passe fort du Super-Admin (obligatoire en prod)
       - key: PORT
         value: "8080"
 

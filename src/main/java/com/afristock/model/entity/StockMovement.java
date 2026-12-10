@@ -3,10 +3,12 @@ package com.afristock.model.entity;
 import com.afristock.model.enums.MovementType;
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.Filter;
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "stock_movements")
+@Filter(name = "tenantFilter")
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor
 public class StockMovement implements TenantAware {
 
@@ -17,6 +19,11 @@ public class StockMovement implements TenantAware {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "product_id", nullable = false)
     private Product product;
+
+    // Site concerné par le mouvement (le stock est désormais géré par site via StockLevel).
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "site_id")
+    private Site site;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)

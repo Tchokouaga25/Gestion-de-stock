@@ -1,5 +1,6 @@
 package com.afristock.model.entity;
 
+import com.afristock.model.enums.CompanyStatus;
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDateTime;
@@ -25,6 +26,17 @@ public class Company {
 
     private String phone;
     private String city;
+    private String logoUrl;
+    private String sector;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private CompanyStatus status = CompanyStatus.ACTIVE;
 
     private LocalDateTime createdAt = LocalDateTime.now();
+    private LocalDateTime updatedAt;
+
+    public boolean isActive() {
+        return status == CompanyStatus.ACTIVE;
+    }
 }

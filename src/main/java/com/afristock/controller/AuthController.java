@@ -1,9 +1,10 @@
 package com.afristock.controller;
 
 
+import com.afristock.dto.LoginRequest;
 import com.afristock.dto.RegisterRequest;
 import com.afristock.dto.RegisterResponse;
-import com.afristock.dto.RegistrationService;
+import com.afristock.service.RegistrationService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
